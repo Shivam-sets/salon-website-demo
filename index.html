@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saloria · Premium Hair & Beauty Studio</title>
+  <meta name="description" content="Saloria is a premium hair & beauty studio. Expert cuts, balayage, keratin, blowouts and extensions, tailored to your texture, features and lifestyle. Book your appointment today." />
+  <meta name="theme-color" content="#48120e" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Saloria · Premium Hair & Beauty Studio" />
+  <meta property="og:description" content="Master stylists. Premium products. Zero compromise. This is what great hair actually looks like." />
+  <meta property="og:type" content="website" />
+
+  <!-- Favicon (inline brand mark) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2348120e'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='18' fill='%23f6efe5' text-anchor='middle' font-weight='700'%3ES%3C/text%3E%3C/svg%3E" />
+
+  <!-- Mark JS as available before paint to avoid flash of hidden content -->
+  <script>document.documentElement.classList.add('js');</script>
+
+  <!-- Fonts: Rethink Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:ital,wght@0,400..800;1,400..700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind (Play CDN) + theme -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            espresso: { DEFAULT: '#48120e', 700: '#5d1c16', 600: '#74281f' },
+            brick:    { DEFAULT: '#b82020', 600: '#9e1a1a' },
+            cream:    { DEFAULT: '#f6efe5', 200: '#efe5d6' },
+            mist:     '#edeff2',
+          },
+          fontFamily: {
+            sans:    ['Rethink Sans', 'Inter', 'system-ui', 'sans-serif'],
+            display: ['Rethink Sans', 'Inter', 'sans-serif'],
+          },
+          borderRadius: { '4xl': '2rem', '5xl': '2.75rem' },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body class="bg-cream text-espresso font-sans antialiased">
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:top-4 focus:left-4 focus:bg-espresso focus:text-cream focus:px-4 focus:py-2 focus:rounded-full">Skip to content</a>
+
+  <!-- ============ HEADER (announcement + navigation) ============ -->
+  <header id="nav" class="nav-shell fixed top-0 left-0 right-0 z-50 border-b border-transparent">
+    <div class="bg-espresso text-cream text-center text-[0.78rem] tracking-wide py-2 px-4">
+      <span class="opacity-90">New here? Enjoy <strong class="font-semibold">15% off</strong> your first visit · booking open for the season.</span>
+    </div>
+    <nav class="container-x flex items-center justify-between h-[72px]" aria-label="Primary">
+      <a href="#home" class="flex items-center gap-2.5 group" aria-label="Saloria home">
+        <span class="grid place-items-center w-9 h-9 rounded-full bg-espresso text-cream transition-transform duration-500 group-hover:rotate-[-12deg]">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88"/><path d="M14.47 14.48 20 20"/><path d="M8.12 8.12 12 12"/>
+          </svg>
+        </span>
+        <span class="text-[1.35rem] font-display font-bold tracking-tight">Saloria</span>
+      </a>
+
+      <ul class="hidden lg:flex items-center gap-9 text-[0.95rem]">
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#services" class="nav-link">Services</a></li>
+        <li><a href="#solutions" class="nav-link">Solutions</a></li>
+        <li><a href="#benefits" class="nav-link">Benefits</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+
+      <div class="flex items-center gap-3">
+        <a href="#contact" class="btn btn-primary hidden sm:inline-flex text-sm py-3 px-5">
+          Book now
+          <span class="btn-ico">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </span>
+        </a>
+        <button id="burger" class="burger lg:hidden grid gap-[5px] p-2.5 -mr-2" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile menu -->
+  <div id="mobileMenu" class="mobile-menu fixed inset-0 z-40 bg-cream lg:hidden">
+    <div class="container-x pt-28 pb-10 h-full flex flex-col">
+      <ul class="flex flex-col gap-2 text-4xl font-display font-semibold tracking-tight">
+        <li><a href="#about" class="mob-link block py-2">About</a></li>
+        <li><a href="#services" class="mob-link block py-2">Services</a></li>
+        <li><a href="#solutions" class="mob-link block py-2">Solutions</a></li>
+        <li><a href="#benefits" class="mob-link block py-2">Benefits</a></li>
+        <li><a href="#gallery" class="mob-link block py-2">Gallery</a></li>
+        <li><a href="#contact" class="mob-link block py-2">Contact</a></li>
+      </ul>
+      <div class="mt-auto">
+        <a href="#contact" class="mob-link btn btn-primary w-full justify-center text-base">Book an appointment</a>
+        <p class="mt-6 text-sm text-espresso/70">24 Maple Avenue · Albany, New York<br/>hello@saloria.com · +1 (555) 012 3456</p>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+
+    <!-- ============ HERO (video, smooth-scroll reveal) ============ -->
+    <section id="home" class="hero-section">
+      <div class="hero-sticky">
+        <div class="hero-frame">
+          <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/video/hero-poster.jpg" aria-hidden="true">
+            <source src="assets/video/hero.mp4" type="video/mp4" />
+          </video>
+          <div class="hero-scrim-top"></div>
+          <div class="hero-scrim-left"></div>
+          <div class="hero-scrim-bottom"></div>
+
+          <!-- editorial content -->
+          <div class="hero-content">
+            <div class="container-x">
+              <div class="max-w-[40rem] mx-auto text-center md:mx-0 md:text-left">
+                <span class="eyebrow text-espresso/70 inline-flex items-center gap-2 mb-6">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" class="text-brick" aria-hidden="true"><path d="M12 2l2.4 6.9H21l-5.4 4 2.1 6.8L12 15.7 6.3 19.7l2.1-6.8L3 8.9h6.6z"/></svg>
+                  Saloria · Hair &amp; Beauty Studio
+                </span>
+                <h1 class="display text-espresso hero-h1">
+                  A unique beauty<br /><span class="italic font-medium">experience<span class="text-brick">.</span></span>
+                </h1>
+                <p class="fs-lead text-espresso/75 max-w-[42ch] mx-auto md:mx-0 pretty mt-6">
+                  Step into Saloria, where master stylists, premium products and a calm,
+                  luxurious space leave you glowing, inside and out.
+                </p>
+                <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 mt-8">
+                  <a href="#services" class="btn btn-primary">
+                    Explore services
+                    <span class="btn-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+                  </a>
+                  <a href="#contact" class="btn btn-outline">Book a visit</a>
+                </div>
+                <div class="flex items-center justify-center md:justify-start gap-3 mt-8">
+                  <span class="stars" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.9H21l-5.4 4 2.1 6.8L12 15.7 6.3 19.7l2.1-6.8L3 8.9h6.6z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.9H21l-5.4 4 2.1 6.8L12 15.7 6.3 19.7l2.1-6.8L3 8.9h6.6z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.9H21l-5.4 4 2.1 6.8L12 15.7 6.3 19.7l2.1-6.8L3 8.9h6.6z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.9H21l-5.4 4 2.1 6.8L12 15.7 6.3 19.7l2.1-6.8L3 8.9h6.6z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.9H21l-5.4 4 2.1 6.8L12 15.7 6.3 19.7l2.1-6.8L3 8.9h6.6z"/></svg>
+                  </span>
+                  <span class="text-sm font-medium text-espresso/80">4.9/5 · loved by 980+ clients</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- featured product card (echoes reference) -->
+            <div class="hero-card absolute bottom-6 right-4 sm:right-6 lg:bottom-10 lg:right-10 w-[min(20rem,calc(100%-2rem))]">
+              <div class="bg-cream/75 backdrop-blur-md border border-white/40 rounded-3xl p-3 shadow-[0_30px_70px_-30px_rgba(72,18,14,0.7)] flex items-center gap-3">
+                <div class="w-16 h-16 rounded-2xl overflow-hidden bg-white shrink-0">
+                  <img src="assets/images/product-jar.jpg" alt="Saloria Hair Mask" class="w-full h-full object-cover" loading="lazy" />
+                </div>
+                <div class="leading-tight min-w-0">
+                  <p class="text-[0.65rem] uppercase tracking-widest text-brick font-semibold">Signature care</p>
+                  <p class="font-semibold truncate">Saloria Hair Mask</p>
+                  <p class="text-sm text-espresso/60">Salon-grade home ritual</p>
+                </div>
+                <div class="ml-auto text-right shrink-0">
+                  <span class="block font-display font-bold text-lg leading-none">$48</span>
+                  <a href="#contact" aria-label="Enquire about Saloria Hair Mask" class="mt-2 inline-grid place-items-center w-8 h-8 rounded-full bg-espresso text-cream hover:bg-brick transition-colors">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- scroll cue -->
+          <div class="hero-scroll-cue" aria-hidden="true">
+            <span class="dot"></span>
+            Scroll
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TRUST MARQUEE ============ -->
+    <section aria-label="Professional products we use" class="py-7 border-y border-espresso/10">
+      <div class="marquee">
+        <div class="marquee__track">
+          <span class="inline-flex items-center gap-4 text-xl sm:text-2xl font-display font-medium tracking-tight text-espresso/70 whitespace-nowrap">Kérastase <span class="text-brick/40">✦</span></span>
+          <span class="inline-flex items-center gap-4 text-xl sm:text-2xl font-display font-medium tracking-tight text-espresso/70 whitespace-nowrap">Olaplex <span class="text-brick/40">✦</span></span>
+          <span class="inline-flex items-center gap-4 text-xl sm:text-2xl font-display font-medium tracking-tight text-espresso/70 whitespace-nowrap">Redken <span class="text-brick/40">✦</span></span>
+          <span class="inline-flex items-center gap-4 text-xl sm:text-2xl font-display font-medium tracking-tight text-espresso/70 whitespace-nowrap">Wella Professionals <span class="text-brick/40">✦</span></span>
+          <span class="inline-flex items-center gap-4 text-xl sm:text-2xl font-display font-medium tracking-tight text-espresso/70 whitespace-nowrap">L’Oréal Professionnel <span class="text-brick/40">✦</span></span>
+          <span class="inline-flex items-center gap-4 text-xl sm:text-2xl font-display font-medium tracking-tight text-espresso/70 whitespace-nowrap">Davines <span class="text-brick/40">✦</span></span>
+        </div>
+        <div class="marquee__track" aria-hidden="true">
+          <span class="inline-flex items-center gap-4 text-xl sm:text-2xl font-display font-medium tracking-tight text-espresso/70 whitespace-nowrap">Kérastase <span class="text-brick/40">✦</span></span>
+          <span class="inline-flex items-center gap-4 text-xl sm:text-2xl font-display font-medium tracking-tight text-espresso/70 whitespace-nowrap">Olaplex <span class="text-brick/40">✦</span></span>
+          <span class="inline-flex items-center gap-4 text-xl sm:text-2xl font-display font-medium tracking-tight text-espresso/70 whitespace-nowrap">Redken <span class="text-brick/40">✦</span></span>
+          <span class="inline-flex items-center gap-4 text-xl sm:text-2xl font-display font-medium tracking-tight text-espresso/70 whitespace-nowrap">Wella Professionals <span class="text-brick/40">✦</span></span>
+          <span class="inline-flex items-center gap-4 text-xl sm:text-2xl font-display font-medium tracking-tight text-espresso/70 whitespace-nowrap">L’Oréal Professionnel <span class="text-brick/40">✦</span></span>
+          <span class="inline-flex items-center gap-4 text-xl sm:text-2xl font-display font-medium tracking-tight text-espresso/70 whitespace-nowrap">Davines <span class="text-brick/40">✦</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SOLUTIONS ============ -->
+    <section id="solutions" class="section-pad">
+      <div class="container-x">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 lg:mb-16">
+          <div>
+            <p class="eyebrow text-brick mb-4" data-reveal="up">Solutions</p>
+            <h2 class="headline fs-h2 max-w-[18ch]" data-reveal="up">Real hair problems<br class="hidden sm:block"/> deserve real solutions.</h2>
+          </div>
+          <p class="text-espresso/70 max-w-[38ch] pretty" data-reveal="up">
+            Whatever you are fighting in the mirror each morning, there is a calm,
+            considered fix for it here, no gimmicks, no guesswork.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-5 lg:gap-6">
+          <!-- card 1 -->
+          <article class="card-hover bg-white/50 border border-espresso/10 rounded-4xl p-3 pb-7" data-reveal="up">
+            <div class="media media-zoom aspect-[5/4] rounded-3xl mb-6">
+              <img src="assets/images/redhead-wash.jpg" alt="Smooth, hydrated, frizz-free hair after treatment" loading="lazy" />
+            </div>
+            <div class="px-3">
+              <p class="num-badge text-brick text-sm font-semibold mb-2">01</p>
+              <h3 class="fs-h3 headline mb-3">Frizzy hair</h3>
+              <p class="text-espresso/70 text-[0.95rem] mb-4">Hair that turns dry, puffy and impossible to tame by the middle of the day.</p>
+              <p class="flex gap-2 text-sm font-medium"><span class="text-brick">→</span> We smooth and seal every strand with deep-hydration treatments.</p>
+            </div>
+          </article>
+          <!-- card 2 -->
+          <article class="card-hover bg-white/50 border border-espresso/10 rounded-4xl p-3 pb-7" data-reveal="up">
+            <div class="media media-zoom aspect-[5/4] rounded-3xl mb-6">
+              <img src="assets/images/back-treatment.jpg" alt="Restored, healthy-looking hair after a repair treatment" loading="lazy" />
+            </div>
+            <div class="px-3">
+              <p class="num-badge text-brick text-sm font-semibold mb-2">02</p>
+              <h3 class="fs-h3 headline mb-3">Damaged hair</h3>
+              <p class="text-espresso/70 text-[0.95rem] mb-4">Strands that feel weak and brittle, and look permanently dull and tired.</p>
+              <p class="flex gap-2 text-sm font-medium"><span class="text-brick">→</span> We rebuild and restore your hair from the inside out.</p>
+            </div>
+          </article>
+          <!-- card 3 -->
+          <article class="card-hover bg-white/50 border border-espresso/10 rounded-4xl p-3 pb-7" data-reveal="up">
+            <div class="media media-zoom aspect-[5/4] rounded-3xl mb-6">
+              <img src="assets/images/beauty-campaign-2.jpg" alt="Fuller, voluminous hair after a thickening service" loading="lazy" />
+            </div>
+            <div class="px-3">
+              <p class="num-badge text-brick text-sm font-semibold mb-2">03</p>
+              <h3 class="fs-h3 headline mb-3">Thinning hair</h3>
+              <p class="text-espresso/70 text-[0.95rem] mb-4">Hair that has lost its volume and falls flat, limp and lifeless by noon.</p>
+              <p class="flex gap-2 text-sm font-medium"><span class="text-brick">→</span> We bring back fullness with precise cuts, treatments and extensions.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section id="services" class="section-pad bg-cream-200/60">
+      <div class="container-x">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 lg:mb-16">
+          <div>
+            <p class="eyebrow text-brick mb-4" data-reveal="up">Services</p>
+            <h2 class="headline fs-h2 max-w-[16ch]" data-reveal="up">Signature services, <span class="text-espresso/40">honestly priced.</span></h2>
+          </div>
+          <a href="#contact" class="btn btn-outline self-start md:self-auto" data-reveal="up">
+            Book a service
+            <span class="btn-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 sm:gap-5 lg:gap-6" id="servicesGrid">
+          <!-- 1 -->
+          <article class="svc-card group card-hover bg-white/60 border border-espresso/10 rounded-4xl overflow-hidden" data-reveal="up">
+            <div class="media aspect-[4/5]"><img src="assets/images/beauty-portrait.jpg" alt="Precision haircut at Saloria" loading="lazy" /></div>
+            <div class="p-6">
+              <div class="flex items-start justify-between gap-3">
+                <h3 class="fs-h3 headline">Precision Haircut</h3>
+                <span class="chip shrink-0 border-espresso/15">$55–$120</span>
+              </div>
+              <p class="text-espresso/70 text-[0.95rem] mt-3">A made-to-measure cut engineered around your face shape, hair texture and everyday routine.</p>
+              <a href="#contact" class="inline-flex items-center gap-2 mt-5 font-medium text-sm text-espresso group-hover:text-brick transition-colors">Book service <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <!-- 2 -->
+          <article class="svc-card group card-hover bg-white/60 border border-espresso/10 rounded-4xl overflow-hidden" data-reveal="up">
+            <div class="media aspect-[4/5]"><img src="assets/images/colour-1.jpg" alt="Balayage and colour service at Saloria" loading="lazy" /></div>
+            <div class="p-6">
+              <div class="flex items-start justify-between gap-3">
+                <h3 class="fs-h3 headline">Balayage &amp; Colour</h3>
+                <span class="chip shrink-0 border-espresso/15">$120–$280</span>
+              </div>
+              <p class="text-espresso/70 text-[0.95rem] mt-3">Hand-painted colour blended to your skin tone for a soft, dimensional, sun-kissed finish.</p>
+              <a href="#contact" class="inline-flex items-center gap-2 mt-5 font-medium text-sm text-espresso group-hover:text-brick transition-colors">Book service <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <!-- 3 -->
+          <article class="svc-card group card-hover bg-white/60 border border-espresso/10 rounded-4xl overflow-hidden" data-reveal="up">
+            <div class="media aspect-[4/5]"><img src="assets/images/sleek-straight.jpg" alt="Keratin smoothing treatment at Saloria" loading="lazy" /></div>
+            <div class="p-6">
+              <div class="flex items-start justify-between gap-3">
+                <h3 class="fs-h3 headline">Keratin Treatment</h3>
+                <span class="chip shrink-0 border-espresso/15">$180–$320</span>
+              </div>
+              <p class="text-espresso/70 text-[0.95rem] mt-3">Say goodbye to frizz for up to three months with our pro smoothing treatment for every hair type.</p>
+              <a href="#contact" class="inline-flex items-center gap-2 mt-5 font-medium text-sm text-espresso group-hover:text-brick transition-colors">Book service <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <!-- 4 -->
+          <article class="svc-card group card-hover bg-white/60 border border-espresso/10 rounded-4xl overflow-hidden" data-reveal="up">
+            <div class="media aspect-[4/5]"><img src="assets/images/salon-wash.jpg" alt="Silk blowout and styling at Saloria" loading="lazy" /></div>
+            <div class="p-6">
+              <div class="flex items-start justify-between gap-3">
+                <h3 class="fs-h3 headline">Silk Blowout</h3>
+                <span class="chip shrink-0 border-espresso/15">$65–$110</span>
+              </div>
+              <p class="text-espresso/70 text-[0.95rem] mt-3">Our most-booked finish for glossy, frizz-free hair that stays salon-perfect all week long.</p>
+              <a href="#contact" class="inline-flex items-center gap-2 mt-5 font-medium text-sm text-espresso group-hover:text-brick transition-colors">Book service <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <!-- 5 -->
+          <article class="svc-card group card-hover bg-white/60 border border-espresso/10 rounded-4xl overflow-hidden" data-reveal="up">
+            <div class="media aspect-[4/5]"><img src="assets/images/portrait-bun.jpg" alt="Premium hair extensions at Saloria" loading="lazy" /></div>
+            <div class="p-6">
+              <div class="flex items-start justify-between gap-3">
+                <h3 class="fs-h3 headline">Hair Extensions</h3>
+                <span class="chip shrink-0 border-espresso/15">$300–$600</span>
+              </div>
+              <p class="text-espresso/70 text-[0.95rem] mt-3">Instant length and volume using premium, ethically sourced, colour-matched human hair.</p>
+              <a href="#contact" class="inline-flex items-center gap-2 mt-5 font-medium text-sm text-espresso group-hover:text-brick transition-colors">Book service <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <!-- 6 -->
+          <article class="svc-card group card-hover bg-white/60 border border-espresso/10 rounded-4xl overflow-hidden" data-reveal="up">
+            <div class="media aspect-[4/5]"><img src="assets/images/bridal-pearls.jpg" alt="Bridal and event hair styling at Saloria" loading="lazy" /></div>
+            <div class="p-6">
+              <div class="flex items-start justify-between gap-3">
+                <h3 class="fs-h3 headline">Bridal &amp; Events</h3>
+                <span class="chip shrink-0 border-espresso/15">$150–$400</span>
+              </div>
+              <p class="text-espresso/70 text-[0.95rem] mt-3">Camera-ready hair for your biggest days, designed in a relaxed private pre-event trial.</p>
+              <a href="#contact" class="inline-flex items-center gap-2 mt-5 font-medium text-sm text-espresso group-hover:text-brick transition-colors">Book service <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WHY US (Benefits, bento) ============ -->
+    <section id="about" class="section-pad">
+      <div class="container-x">
+        <!-- header -->
+        <div class="flex flex-col md:flex-row md:items-start justify-between gap-7 mb-10 lg:mb-14">
+          <div class="max-w-[42ch]">
+            <p class="eyebrow text-brick mb-4" data-reveal="up">[ Benefits ]</p>
+            <h2 class="headline fs-h2 uppercase mb-5" data-reveal="up">Why&nbsp;us?</h2>
+            <p class="text-espresso/70 fs-lead pretty" data-reveal="up">Elevate your hair with bespoke styling, premium products, and unmatched luxury salon care.</p>
+          </div>
+          <a href="#contact" class="btn bg-brick text-cream hover:bg-espresso shrink-0 transition-colors" data-reveal="up">
+            Book now
+            <span class="btn-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+          </a>
+        </div>
+
+        <!-- bento grid -->
+        <div id="benefits" class="bento scroll-mt-28">
+          <!-- Crafted with passion (tall image) -->
+          <article class="b-crafted media media-zoom img-grad min-h-[360px] lg:min-h-0" data-reveal="scale">
+            <img src="assets/images/blonde-campaign.jpg" alt="Saloria stylist's blonde colour and styling work" loading="lazy" class="absolute inset-0 w-full h-full object-cover" />
+            <div class="absolute bottom-0 inset-x-0 p-6 text-cream z-10">
+              <h3 class="text-xl font-semibold uppercase tracking-wide mb-2">Crafted with passion</h3>
+              <p class="text-cream/80 text-sm max-w-[32ch]">Precision, passion &amp; genuine expertise in every single appointment, always.</p>
+            </div>
+          </article>
+
+          <!-- Pure products -->
+          <article class="b-products bento-card grid sm:grid-cols-[1fr_0.82fr]" data-reveal="up">
+            <div class="p-6 lg:p-7 flex flex-col justify-center order-2 sm:order-1">
+              <h3 class="text-xl font-semibold uppercase tracking-wide mb-2">Pure products</h3>
+              <p class="text-espresso/65 text-sm mb-5 max-w-[34ch]">Only professional-grade brands trusted by top stylists worldwide for results.</p>
+              <div class="flex flex-wrap gap-2">
+                <span class="chip text-xs py-1.5 px-3"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5S5 10 5 14a7 7 0 0 0 14 0c0-4-7-11.5-7-11.5z"/></svg> Hydrating</span>
+                <span class="chip text-xs py-1.5 px-3"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88"/><path d="M14.47 14.48 20 20"/></svg> Salon Grade</span>
+                <span class="chip text-xs py-1.5 px-3"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 4 13C4 7 11 3 20 3c0 9-4 16-9 17z"/><path d="M4 21c2-3 5-5 9-7"/></svg> Nourishing</span>
+              </div>
+            </div>
+            <div class="product-stage min-h-[170px] order-1 sm:order-2">
+              <img src="assets/images/product-bottles.jpg" alt="Saloria professional hair care product range" loading="lazy" />
+            </div>
+          </article>
+
+          <!-- 550+ stat -->
+          <article class="b-stat1 bento-card p-6 flex flex-col justify-between gap-5 min-h-[200px]" data-reveal="up">
+            <div class="fan">
+              <img src="assets/images/portrait-bun.jpg" alt="" />
+              <img src="assets/images/gold-bun.jpg" alt="" />
+              <img src="assets/images/portrait-bun-2.jpg" alt="" />
+            </div>
+            <div>
+              <p class="num-badge font-display font-bold text-5xl leading-none" data-count="550" data-suffix="+">0</p>
+              <p class="text-espresso/65 text-sm mt-2 max-w-[26ch]">Signature styles completed by our expert team each &amp; every month.</p>
+            </div>
+          </article>
+
+          <!-- Saloria image card -->
+          <article class="b-image media media-zoom img-grad min-h-[240px] lg:min-h-0" data-reveal="scale">
+            <img src="assets/images/redhead-coat.jpg" alt="A Saloria client with rich, healthy colour" loading="lazy" class="absolute inset-0 w-full h-full object-cover" />
+            <div class="absolute bottom-0 inset-x-0 p-6 z-10">
+              <span class="inline-flex items-center gap-1.5 text-cream font-display font-bold text-xl tracking-tight">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88"/><path d="M14.47 14.48 20 20"/><path d="M8.12 8.12 12 12"/></svg>
+                Saloria<sup class="text-[0.55em] -top-[0.6em]">®</sup>
+              </span>
+            </div>
+          </article>
+
+          <!-- Care continues -->
+          <article class="b-care bento-card grid sm:grid-cols-[1fr_0.62fr]" data-reveal="up">
+            <div class="p-6 lg:p-7 flex flex-col justify-center order-2 sm:order-1">
+              <h3 class="text-xl font-semibold uppercase tracking-wide mb-2">Care continues</h3>
+              <p class="text-espresso/65 text-sm mb-5 max-w-[40ch]">Your hair journey continues at home with our expert recommendations, always.</p>
+              <div class="flex flex-wrap gap-2">
+                <span class="chip text-xs py-1.5 px-3"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-7"/><path d="M3 4v5h5"/></svg> Maintain</span>
+                <span class="chip text-xs py-1.5 px-3"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 4 13C4 7 11 3 20 3c0 9-4 16-9 17z"/><path d="M4 21c2-3 5-5 9-7"/></svg> Nourish</span>
+                <span class="chip text-xs py-1.5 px-3"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.2 6.3L21 11l-6.8 1.7L12 19l-2.2-6.3L3 11l6.8-1.7z"/></svg> Elevate</span>
+              </div>
+            </div>
+            <div class="product-stage min-h-[170px] order-1 sm:order-2">
+              <img src="assets/images/product-jar.jpg" alt="Saloria nourishing hair mask" loading="lazy" />
+            </div>
+          </article>
+
+          <!-- 99% stat -->
+          <article class="b-stat2 bento-card p-6 flex flex-col justify-between gap-5 min-h-[200px]" data-reveal="up">
+            <div class="fan fan--round">
+              <img src="assets/images/sleek-straight.jpg" alt="" />
+              <img src="assets/images/bridal-pearls.jpg" alt="" />
+              <img src="assets/images/beauty-portrait.jpg" alt="" />
+              <img src="assets/images/editorial-beauty.jpg" alt="" />
+            </div>
+            <div>
+              <p class="num-badge font-display font-bold text-5xl leading-none" data-count="99" data-suffix="%">0</p>
+              <p class="text-espresso/65 text-sm mt-2 max-w-[28ch]">Client satisfaction rate across every service we have ever offered.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BIG TICKER ============ -->
+    <section aria-hidden="true" class="py-10 lg:py-14 overflow-hidden border-b border-espresso/10">
+      <div class="ticker">
+        <div class="ticker__row fs-giant headline text-espresso/10 select-none">
+          <span>Cut</span><span class="text-brick/20">✦</span><span>Colour</span><span class="text-brick/20">✦</span><span>Care</span><span class="text-brick/20">✦</span><span>Saloria</span><span class="text-brick/20">✦</span>
+        </div>
+        <div class="ticker__row fs-giant headline text-espresso/10 select-none">
+          <span>Cut</span><span class="text-brick/20">✦</span><span>Colour</span><span class="text-brick/20">✦</span><span>Care</span><span class="text-brick/20">✦</span><span>Saloria</span><span class="text-brick/20">✦</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROCESS ============ -->
+    <section class="section-pad">
+      <div class="container-x">
+        <div class="text-center max-w-[34ch] mx-auto mb-14 lg:mb-20">
+          <p class="eyebrow text-brick mb-4" data-reveal="up">The Process</p>
+          <h2 class="headline fs-h2" data-reveal="up">Three simple steps to <span class="text-brick italic">great</span> hair.</h2>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+          <div class="text-center md:text-left" data-reveal="up">
+            <div class="media media-zoom aspect-[16/11] rounded-4xl mb-6">
+              <img src="assets/images/salon-profile.jpg" alt="Booking and consultation at Saloria" loading="lazy" />
+            </div>
+            <div class="flex items-center gap-3 justify-center md:justify-start mb-3">
+              <span class="num-badge font-display font-bold text-4xl text-brick">01</span>
+              <span class="h-px flex-1 bg-espresso/15 hidden md:block"></span>
+            </div>
+            <h3 class="fs-h3 headline mb-2">Book &amp; consult</h3>
+            <p class="text-espresso/70 max-w-[34ch] mx-auto md:mx-0">Reserve online and start with a free one-to-one consultation with your stylist.</p>
+          </div>
+          <div class="text-center md:text-left" data-reveal="up">
+            <div class="media media-zoom aspect-[16/11] rounded-4xl mb-6">
+              <img src="assets/images/colour-2.jpg" alt="Custom hair treatment in progress at Saloria" loading="lazy" />
+            </div>
+            <div class="flex items-center gap-3 justify-center md:justify-start mb-3">
+              <span class="num-badge font-display font-bold text-4xl text-brick">02</span>
+              <span class="h-px flex-1 bg-espresso/15 hidden md:block"></span>
+            </div>
+            <h3 class="fs-h3 headline mb-2">Custom treatment</h3>
+            <p class="text-espresso/70 max-w-[34ch] mx-auto md:mx-0">The real work begins: precision, care and undivided attention on your hair.</p>
+          </div>
+          <div class="text-center md:text-left" data-reveal="up">
+            <div class="media media-zoom aspect-[16/11] rounded-4xl mb-6">
+              <img src="assets/images/gold-bun.jpg" alt="The finished look after a Saloria appointment" loading="lazy" style="object-position:50% 27%" />
+            </div>
+            <div class="flex items-center gap-3 justify-center md:justify-start mb-3">
+              <span class="num-badge font-display font-bold text-4xl text-brick">03</span>
+              <span class="h-px flex-1 bg-espresso/15 hidden md:block"></span>
+            </div>
+            <h3 class="fs-h3 headline mb-2">Final touch</h3>
+            <p class="text-espresso/70 max-w-[34ch] mx-auto md:mx-0">We finish, style and send you out looking better than you ever imagined.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TESTIMONIALS ============ -->
+    <section class="section-pad bg-cream-200/60">
+      <div class="container-x">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 lg:mb-16">
+          <div>
+            <p class="eyebrow text-brick mb-4" data-reveal="up">Testimonials</p>
+            <h2 class="headline fs-h2 max-w-[16ch]" data-reveal="up">Kind words from<br/>our chair.</h2>
+          </div>
+          <div class="flex items-center gap-3" data-reveal="up">
+            <span class="stars">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.9H21l-5.4 4 2.1 6.8L12 15.7 6.3 19.7l2.1-6.8L3 8.9h6.6z"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.9H21l-5.4 4 2.1 6.8L12 15.7 6.3 19.7l2.1-6.8L3 8.9h6.6z"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.9H21l-5.4 4 2.1 6.8L12 15.7 6.3 19.7l2.1-6.8L3 8.9h6.6z"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.9H21l-5.4 4 2.1 6.8L12 15.7 6.3 19.7l2.1-6.8L3 8.9h6.6z"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.9H21l-5.4 4 2.1 6.8L12 15.7 6.3 19.7l2.1-6.8L3 8.9h6.6z"/></svg>
+            </span>
+            <span class="text-sm font-medium">4.9 average · 980+ reviews</span>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
+          <!-- review template -->
+          <figure class="card-hover bg-white/70 border border-espresso/10 rounded-4xl p-7" data-reveal="up">
+            <span class="stars mb-4 inline-flex">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.9H21l-5.4 4 2.1 6.8L12 15.7 6.3 19.7l2.1-6.8L3 8.9h6.6z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.9H21l-5.4 4 2.1 6.8L12 15.7 6.3 19.7l2.1-6.8L3 8.9h6.6z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.9H21l-5.4 4 2.1 6.8L12 15.7 6.3 19.7l2.1-6.8L3 8.9h6.6z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.9H21l-5.4 4 2.1 6.8L12 15.7 6.3 19.7l2.1-6.8L3 8.9h6.6z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.9H21l-5.4 4 2.1 6.8L12 15.7 6.3 19.7l2.1-6.8L3 8.9h6.6z"/></svg>
+            </span>
+            <blockquote class="text-[1.05rem] leading-relaxed mb-6">"The attention to detail at Saloria is unlike anything I have experienced at a salon before."</blockquote>
+            <figcaption class="flex items-center gap-3 mt-auto">
+              <img src="assets/images/blonde-campaign.jpg" alt="Isabella Marchetti" class="w-11 h-11 rounded-full object-cover" />
+              <span><span class="block font-semibold leading-tight">Isabella Marchetti</span><span class="text-sm text-espresso/55">Creative Director</span></span>
+            </figcaption>
+          </figure>
+
+          <figure class="card-hover bg-white/70 border border-espresso/10 rounded-4xl p-7" data-reveal="up">
+            <span class="stars mb-4 inline-flex">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.9H21l-5.4 4 2.1 6.8L12 15.7 6.3 19.7l2.1-6.8L3 8.9h6.6z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.9H21l-5.4 4 2.1 6.8L12 15.7 6.3 19.7l2.1-6.8L3 8.9h6.6z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.9H21l-5.4 4 2.1 6.8L12 15.7 6.3 19.7l2.1-6.8L3 8.9h6.6z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.9H21l-5.4 4 2.1 6.8L12 15.7 6.3 19.7l2.1-6.8L3 8.9h6.6z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.9H21l-5.4 4 2.1 6.8L12 15.7 6.3 19.7l2.1-6.8L3 8.9h6.6z"/></svg>
+            </span>
+            <blockquote class="text-[1.05rem] leading-relaxed mb-6">"My stylist remembered exactly what I wanted from my last visit. Rare and absolutely wonderful."</blockquote>
+            <figcaption class="flex items-center gap-3 mt-auto">
+              <img src="assets/images/redhead-coat.jpg" alt="Layla Hassan" class="w-11 h-11 rounded-full object-cover" />
+              <span><span class="block font-semibold leading-tight">Layla Hassan</span><span class="text-sm text-espresso/55">Entrepreneur</span></span>
+            </figcaption>
+          </figure>
+
+          <figure class="card-hover bg-white/70 border border-espresso/10 rounded-4xl p-7" data-reveal="up">
+            <span class="stars mb-4 inline-flex">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.9H21l-5.4 4 2.1 6.8L12 15.7 6.3 19.7l2.1-6.8L3 8.9h6.6z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.9H21l-5.4 4 2.1 6.8L12 15.7 6.3 19.7l2.1-6.8L3 8.9h6.6z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.9H21l-5.4 4 2.1 6.8L12 15.7 6.3 19.7l2.1-6.8L3 8.9h6.6z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.9H21l-5.4 4 2.1 6.8L12 15.7 6.3 19.7l2.1-6.8L3 8.9h6.6z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.9H21l-5.4 4 2.1 6.8L12 15.7 6.3 19.7l2.1-6.8L3 8.9h6.6z"/></svg>
+            </span>
+            <blockquote class="text-[1.05rem] leading-relaxed mb-6">"Every stylist here is genuinely skilled and somehow makes you feel instantly at ease."</blockquote>
+            <figcaption class="flex items-center gap-3 mt-auto">
+              <img src="assets/images/sleek-straight.jpg" alt="Natasha Reid" class="w-11 h-11 rounded-full object-cover" />
+              <span><span class="block font-semibold leading-tight">Natasha Reid</span><span class="text-sm text-espresso/55">Graphic Designer</span></span>
+            </figcaption>
+          </figure>
+
+          <figure class="card-hover bg-white/70 border border-espresso/10 rounded-4xl p-7" data-reveal="up">
+            <span class="stars mb-4 inline-flex">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.9H21l-5.4 4 2.1 6.8L12 15.7 6.3 19.7l2.1-6.8L3 8.9h6.6z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.9H21l-5.4 4 2.1 6.8L12 15.7 6.3 19.7l2.1-6.8L3 8.9h6.6z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.9H21l-5.4 4 2.1 6.8L12 15.7 6.3 19.7l2.1-6.8L3 8.9h6.6z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.9H21l-5.4 4 2.1 6.8L12 15.7 6.3 19.7l2.1-6.8L3 8.9h6.6z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.9H21l-5.4 4 2.1 6.8L12 15.7 6.3 19.7l2.1-6.8L3 8.9h6.6z"/></svg>
+            </span>
+            <blockquote class="text-[1.05rem] leading-relaxed mb-6">"Warm, professional and seriously talented. Saloria is in a different league entirely."</blockquote>
+            <figcaption class="flex items-center gap-3 mt-auto">
+              <img src="assets/images/bridal-pearls.jpg" alt="Chloe Dupont" class="w-11 h-11 rounded-full object-cover" />
+              <span><span class="block font-semibold leading-tight">Chloe Dupont</span><span class="text-sm text-espresso/55">Fashion Blogger</span></span>
+            </figcaption>
+          </figure>
+
+          <figure class="card-hover bg-white/70 border border-espresso/10 rounded-4xl p-7" data-reveal="up">
+            <span class="stars mb-4 inline-flex">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.9H21l-5.4 4 2.1 6.8L12 15.7 6.3 19.7l2.1-6.8L3 8.9h6.6z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.9H21l-5.4 4 2.1 6.8L12 15.7 6.3 19.7l2.1-6.8L3 8.9h6.6z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.9H21l-5.4 4 2.1 6.8L12 15.7 6.3 19.7l2.1-6.8L3 8.9h6.6z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.9H21l-5.4 4 2.1 6.8L12 15.7 6.3 19.7l2.1-6.8L3 8.9h6.6z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.9H21l-5.4 4 2.1 6.8L12 15.7 6.3 19.7l2.1-6.8L3 8.9h6.6z"/></svg>
+            </span>
+            <blockquote class="text-[1.05rem] leading-relaxed mb-6">"I walked out feeling like a more confident, more put-together version of myself."</blockquote>
+            <figcaption class="flex items-center gap-3 mt-auto">
+              <img src="assets/images/beauty-portrait.jpg" alt="Priya Sharma" class="w-11 h-11 rounded-full object-cover" />
+              <span><span class="block font-semibold leading-tight">Priya Sharma</span><span class="text-sm text-espresso/55">Yoga Instructor</span></span>
+            </figcaption>
+          </figure>
+
+          <figure class="card-hover bg-espresso text-cream rounded-4xl p-7" data-reveal="up">
+            <span class="stars mb-4 inline-flex">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.9H21l-5.4 4 2.1 6.8L12 15.7 6.3 19.7l2.1-6.8L3 8.9h6.6z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.9H21l-5.4 4 2.1 6.8L12 15.7 6.3 19.7l2.1-6.8L3 8.9h6.6z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.9H21l-5.4 4 2.1 6.8L12 15.7 6.3 19.7l2.1-6.8L3 8.9h6.6z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.9H21l-5.4 4 2.1 6.8L12 15.7 6.3 19.7l2.1-6.8L3 8.9h6.6z"/></svg><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.9H21l-5.4 4 2.1 6.8L12 15.7 6.3 19.7l2.1-6.8L3 8.9h6.6z"/></svg>
+            </span>
+            <blockquote class="text-[1.05rem] leading-relaxed mb-6">"Saloria completely transformed my hair and my entire confidence in one afternoon."</blockquote>
+            <figcaption class="flex items-center gap-3 mt-auto">
+              <img src="assets/images/editorial-fashion.jpg" alt="Sarah Mitchell" class="w-11 h-11 rounded-full object-cover" />
+              <span><span class="block font-semibold leading-tight">Sarah Mitchell</span><span class="text-sm text-cream/60">Marketing Manager</span></span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GALLERY ============ -->
+    <section id="gallery" class="section-pad">
+      <div class="container-x">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 lg:mb-16">
+          <div>
+            <p class="eyebrow text-brick mb-4" data-reveal="up">Gallery</p>
+            <h2 class="headline fs-h2 max-w-[14ch]" data-reveal="up">Real results,<br/>real clients.</h2>
+          </div>
+          <p class="text-espresso/70 max-w-[38ch] pretty" data-reveal="up">
+            Every photo here is unedited and unfiltered: the honest, everyday work that
+            leaves our chair.
+          </p>
+        </div>
+
+        <div class="columns-2 lg:columns-3 gap-4 lg:gap-5 [&>*]:mb-4 lg:[&>*]:mb-5">
+          <figure class="media media-zoom rounded-3xl break-inside-avoid" data-reveal="up"><img src="assets/images/editorial-beauty.jpg" alt="A finished colour and style at Saloria" loading="lazy" /><figcaption class="gal-cap absolute bottom-0 inset-x-0 p-4 text-cream text-sm font-medium img-grad-none">Balayage &amp; gloss</figcaption></figure>
+          <figure class="media media-zoom rounded-3xl break-inside-avoid" data-reveal="up"><img src="assets/images/editorial-fashion.jpg" alt="Editorial styling at Saloria" loading="lazy" /></figure>
+          <figure class="media media-zoom rounded-3xl break-inside-avoid" data-reveal="up"><img src="assets/images/colour-2b.jpg" alt="Glossy blow-dry finish at Saloria" loading="lazy" /></figure>
+          <figure class="media media-zoom rounded-3xl break-inside-avoid" data-reveal="up"><img src="assets/images/redhead-coat.jpg" alt="A fresh cut and style at Saloria" loading="lazy" /></figure>
+          <figure class="media media-zoom rounded-3xl break-inside-avoid" data-reveal="up"><img src="assets/images/blonde-campaign.jpg" alt="Hair colour transformation at Saloria" loading="lazy" /></figure>
+          <figure class="media media-zoom rounded-3xl break-inside-avoid" data-reveal="up"><img src="assets/images/blonde-wavy.jpg" alt="Editorial styling at Saloria" loading="lazy" /></figure>
+          <figure class="media media-zoom rounded-3xl break-inside-avoid" data-reveal="up"><img src="assets/images/salon-wash.jpg" alt="Behind the scenes at Saloria" loading="lazy" /></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section-pad bg-cream-200/60">
+      <div class="container-x grid lg:grid-cols-[0.8fr_1.2fr] gap-12 lg:gap-20 items-start">
+        <div class="lg:sticky lg:top-28">
+          <p class="eyebrow text-brick mb-4" data-reveal="up">Clarity</p>
+          <h2 class="headline fs-h2 mb-5" data-reveal="up">Questions,<br/>answered.</h2>
+          <p class="text-espresso/70 max-w-[34ch] pretty mb-8" data-reveal="up">Everything you might want to know before your first visit. Still curious? We are a message away.</p>
+          <a href="#contact" class="btn btn-primary" data-reveal="up">Ask us anything
+            <span class="btn-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+          </a>
+        </div>
+
+        <div id="faq" class="divide-y divide-espresso/10">
+          <div class="acc-item open" data-reveal="up">
+            <button class="acc-trigger w-full flex items-center justify-between gap-4 text-left py-6" aria-expanded="true">
+              <span class="fs-h3 headline text-[1.25rem] sm:text-[1.4rem]">How do I book an appointment?</span>
+              <span class="acc-icon shrink-0 text-brick text-2xl leading-none">+</span>
+            </button>
+            <div class="acc-panel"><div><p class="pb-6 text-espresso/70 max-w-[60ch]">Head to our booking section, choose your service, pick a time that suits you and confirm, and the whole thing takes under a minute.</p></div></div>
+          </div>
+          <div class="acc-item" data-reveal="up">
+            <button class="acc-trigger w-full flex items-center justify-between gap-4 text-left py-6" aria-expanded="false">
+              <span class="fs-h3 headline text-[1.25rem] sm:text-[1.4rem]">Is the consultation really free?</span>
+              <span class="acc-icon shrink-0 text-brick text-2xl leading-none">+</span>
+            </button>
+            <div class="acc-panel"><div><p class="pb-6 text-espresso/70 max-w-[60ch]">Always. Every appointment at Saloria begins with a complimentary one-to-one consultation with your assigned master stylist.</p></div></div>
+          </div>
+          <div class="acc-item" data-reveal="up">
+            <button class="acc-trigger w-full flex items-center justify-between gap-4 text-left py-6" aria-expanded="false">
+              <span class="fs-h3 headline text-[1.25rem] sm:text-[1.4rem]">What if I need changes afterwards?</span>
+              <span class="acc-icon shrink-0 text-brick text-2xl leading-none">+</span>
+            </button>
+            <div class="acc-panel"><div><p class="pb-6 text-espresso/70 max-w-[60ch]">If you are not completely happy with your result, we will refine it for you at no additional charge whatsoever.</p></div></div>
+          </div>
+          <div class="acc-item" data-reveal="up">
+            <button class="acc-trigger w-full flex items-center justify-between gap-4 text-left py-6" aria-expanded="false">
+              <span class="fs-h3 headline text-[1.25rem] sm:text-[1.4rem]">How long do appointments take?</span>
+              <span class="acc-icon shrink-0 text-brick text-2xl leading-none">+</span>
+            </button>
+            <div class="acc-panel"><div><p class="pb-6 text-espresso/70 max-w-[60ch]">It depends on the service: cuts run about 45 minutes, while colour services can take up to three hours from start to finish.</p></div></div>
+          </div>
+          <div class="acc-item" data-reveal="up">
+            <button class="acc-trigger w-full flex items-center justify-between gap-4 text-left py-6" aria-expanded="false">
+              <span class="fs-h3 headline text-[1.25rem] sm:text-[1.4rem]">Can I bring a reference photo?</span>
+              <span class="acc-icon shrink-0 text-brick text-2xl leading-none">+</span>
+            </button>
+            <div class="acc-panel"><div><p class="pb-6 text-espresso/70 max-w-[60ch]">Please do. We love reference photos and use them as the starting point for your personalised consultation.</p></div></div>
+          </div>
+          <div class="acc-item" data-reveal="up">
+            <button class="acc-trigger w-full flex items-center justify-between gap-4 text-left py-6" aria-expanded="false">
+              <span class="fs-h3 headline text-[1.25rem] sm:text-[1.4rem]">Do you take walk-ins?</span>
+              <span class="acc-icon shrink-0 text-brick text-2xl leading-none">+</span>
+            </button>
+            <div class="acc-panel"><div><p class="pb-6 text-espresso/70 max-w-[60ch]">We welcome walk-ins whenever we can, but booking ahead secures your preferred stylist and time slot.</p></div></div>
+          </div>
+          <div class="acc-item" data-reveal="up">
+            <button class="acc-trigger w-full flex items-center justify-between gap-4 text-left py-6" aria-expanded="false">
+              <span class="fs-h3 headline text-[1.25rem] sm:text-[1.4rem]">Which products do you use?</span>
+              <span class="acc-icon shrink-0 text-brick text-2xl leading-none">+</span>
+            </button>
+            <div class="acc-panel"><div><p class="pb-6 text-espresso/70 max-w-[60ch]">Only professional-grade lines, including Kérastase, Olaplex and Redken, across every single service we offer.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BOOKING / CONTACT ============ -->
+    <section id="contact" class="section-pad bg-espresso text-cream grain relative overflow-hidden">
+      <div class="container-x relative">
+        <!-- header row -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 lg:mb-14">
+          <div>
+            <p class="eyebrow text-cream/55 mb-4" data-reveal="up">Booking</p>
+            <h2 class="headline fs-h2" data-reveal="up">Book your appointment today.</h2>
+            <p class="text-cream/70 max-w-[48ch] pretty mt-5" data-reveal="up">
+              Reserve your chair today for professional hair cutting, colour, styling and premium salon beauty services.
+            </p>
+          </div>
+          <a href="mailto:hello@saloria.com" class="btn bg-brick text-cream hover:bg-cream hover:text-espresso shrink-0 self-start md:self-auto transition-colors" data-reveal="up">
+            Contact us
+            <span class="btn-ico"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+          </a>
+        </div>
+
+        <!-- image (left) + form (right), equal height -->
+        <div class="grid lg:grid-cols-2 gap-6 lg:gap-8 items-stretch">
+          <!-- image -->
+          <div class="media rounded-5xl relative min-h-[440px] lg:min-h-0" data-reveal="left">
+            <img src="assets/images/booking.jpg" alt="A radiant Saloria client with glowing, healthy skin and hair" loading="lazy" class="absolute inset-0 w-full h-full object-cover" />
+          </div>
+
+          <!-- form -->
+          <div class="bg-cream text-espresso rounded-5xl p-6 sm:p-9" data-reveal="right">
+            <form id="bookingForm" novalidate class="grid gap-5">
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="bf-firstname" class="block text-sm font-semibold mb-1.5">First Name <span class="text-brick">*</span></label>
+                  <input id="bf-firstname" name="firstname" type="text" class="field" placeholder="Michael" required autocomplete="given-name" />
+                  <p class="field-error" data-for="bf-firstname" aria-live="polite"></p>
+                </div>
+                <div>
+                  <label for="bf-lastname" class="block text-sm font-semibold mb-1.5">Last Name <span class="text-brick">*</span></label>
+                  <input id="bf-lastname" name="lastname" type="text" class="field" placeholder="Jackson" required autocomplete="family-name" />
+                  <p class="field-error" data-for="bf-lastname" aria-live="polite"></p>
+                </div>
+              </div>
+              <div class="grid sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="bf-email" class="block text-sm font-semibold mb-1.5">Email <span class="text-brick">*</span></label>
+                  <input id="bf-email" name="email" type="email" class="field" placeholder="test@gmail.com" required autocomplete="email" />
+                  <p class="field-error" data-for="bf-email" aria-live="polite"></p>
+                </div>
+                <div>
+                  <label for="bf-phone" class="block text-sm font-semibold mb-1.5">Phone no <span class="text-brick">*</span></label>
+                  <input id="bf-phone" name="phone" type="tel" class="field" placeholder="+123 456 789 00" required autocomplete="tel" />
+                  <p class="field-error" data-for="bf-phone" aria-live="polite"></p>
+                </div>
+              </div>
+              <div>
+                <label for="bf-service" class="block text-sm font-semibold mb-1.5">Select Service <span class="text-brick">*</span></label>
+                <select id="bf-service" name="service" class="field" required>
+                  <option value="" disabled selected>Precision Haircut</option>
+                  <option>Precision Haircut</option>
+                  <option>Balayage &amp; Colour</option>
+                  <option>Keratin Treatment</option>
+                  <option>Silk Blowout</option>
+                  <option>Hair Extensions</option>
+                  <option>Bridal &amp; Events</option>
+                </select>
+                <p class="field-error" data-for="bf-service" aria-live="polite"></p>
+              </div>
+              <div>
+                <label for="bf-msg" class="block text-sm font-semibold mb-1.5">Message <span class="text-brick">*</span></label>
+                <textarea id="bf-msg" name="message" rows="4" class="field resize-none" placeholder="Enter message here…" required></textarea>
+                <p class="field-error" data-for="bf-msg" aria-live="polite"></p>
+              </div>
+              <button type="submit" id="bookingSubmit" class="btn bg-brick text-cream hover:bg-espresso w-full justify-center transition-colors">
+                <span class="btn-label">Submit Form</span>
+              </button>
+              <p id="formStatus" class="text-sm text-center min-h-[1.25rem]" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="bg-espresso text-cream pt-4">
+    <div class="container-x">
+      <div class="grid md:grid-cols-[1.4fr_1fr_1fr_1fr] gap-10 lg:gap-12 py-14 border-t border-cream/10">
+        <div>
+          <a href="#home" class="flex items-center gap-2.5 mb-5">
+            <span class="grid place-items-center w-9 h-9 rounded-full bg-cream text-espresso">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88"/><path d="M14.47 14.48 20 20"/><path d="M8.12 8.12 12 12"/></svg>
+            </span>
+            <span class="text-[1.35rem] font-display font-bold tracking-tight">Saloria</span>
+          </a>
+          <p class="text-cream/65 max-w-[34ch] pretty">Master stylists. Premium products. Zero compromise. This is what great hair actually looks like.</p>
+          <div class="flex items-center gap-3 mt-6">
+            <a href="#" aria-label="Saloria on Instagram" class="grid place-items-center w-10 h-10 rounded-full border border-cream/20 hover:bg-cream hover:text-espresso transition-colors">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="#" aria-label="Saloria on Facebook" class="grid place-items-center w-10 h-10 rounded-full border border-cream/20 hover:bg-cream hover:text-espresso transition-colors">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="#" aria-label="Saloria on TikTok" class="grid place-items-center w-10 h-10 rounded-full border border-cream/20 hover:bg-cream hover:text-espresso transition-colors">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 3c.4 2.6 1.9 4.2 4.5 4.4v3c-1.6.1-3-.4-4.5-1.3v6.1c0 4-3.3 6.6-7 5.7-3-.7-4.6-3.9-3.6-6.8.8-2.2 3-3.6 5.6-3.3v3.1c-.5-.1-1-.1-1.5 0-1.1.3-1.7 1.2-1.5 2.3.2 1.1 1.3 1.8 2.5 1.5 1-.2 1.5-1 1.5-2.2V3z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <nav aria-label="Explore">
+          <h4 class="text-sm uppercase tracking-widest text-cream/45 mb-4">Explore</h4>
+          <ul class="space-y-3 text-cream/80">
+            <li><a href="#about" class="hover:text-brick transition-colors">About</a></li>
+            <li><a href="#services" class="hover:text-brick transition-colors">Services</a></li>
+            <li><a href="#solutions" class="hover:text-brick transition-colors">Solutions</a></li>
+            <li><a href="#gallery" class="hover:text-brick transition-colors">Gallery</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Studio">
+          <h4 class="text-sm uppercase tracking-widest text-cream/45 mb-4">Studio</h4>
+          <ul class="space-y-3 text-cream/80">
+            <li><a href="#benefits" class="hover:text-brick transition-colors">Why us</a></li>
+            <li><a href="#contact" class="hover:text-brick transition-colors">Booking</a></li>
+            <li><a href="#" class="hover:text-brick transition-colors">Stylists</a></li>
+            <li><a href="#" class="hover:text-brick transition-colors">Careers</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h4 class="text-sm uppercase tracking-widest text-cream/45 mb-4">Visit</h4>
+          <address class="not-italic text-cream/80 space-y-3">
+            <p>24 Maple Avenue<br/>Albany, New York</p>
+            <p><a href="tel:+15550123456" class="hover:text-brick transition-colors">+1 (555) 012 3456</a></p>
+            <p><a href="mailto:hello@saloria.com" class="hover:text-brick transition-colors">hello@saloria.com</a></p>
+            <p class="text-cream/55 text-sm">Tue–Sat · 9am – 7pm</p>
+          </address>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 py-7 border-t border-cream/10 text-sm text-cream/55">
+        <p>&copy; <span id="year">2026</span> Saloria Hair &amp; Beauty Studio. All rights reserved.</p>
+        <div class="flex items-center gap-6">
+          <a href="#" class="hover:text-cream transition-colors">Privacy</a>
+          <a href="#" class="hover:text-cream transition-colors">Terms</a>
+          <a href="#home" class="hover:text-cream transition-colors flex items-center gap-1.5">Back to top
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
