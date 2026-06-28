@@ -24,3 +24,6 @@ _ref/
 _frames/
 scratch/
 tmp/
+
+# Raw source assets (originals kept locally; the site runs off assets/)
+public/
